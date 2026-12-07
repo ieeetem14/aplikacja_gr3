@@ -3,7 +3,6 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, Rectangle, Polygon, Ellipse
 import random
 
-
 st.set_page_config(page_title="Świąteczna Kartka", page_icon="🎄", layout="centered")
 
 st.title("Interaktywna Kartka Świąteczna z Mikołajem")
@@ -30,7 +29,7 @@ ksztalt_czapki = st.sidebar.selectbox(
 # 5. Dostosowanie włosów i brody
 st.sidebar.subheader("Włosy i Broda")
 styl_wlosow = st.sidebar.checkbox("Dodaj bujne włosy z boku głowy", value=True)
-dlugosc_brody = st.sidebar.slider("Długość brody", min_value=1.0, max_value=3.0, value=1.7, step=0.1)
+dlugosc_brody = st.sidebar.slider("Długość brody", min_value=1.0, max_value=3.0, value=1.8, step=0.1)
 
 # 6. Dostosowanie worka
 st.sidebar.subheader("Ustawienia Worka")
@@ -142,8 +141,21 @@ if styl_wlosow:
 # Głowa
 rysuj_kolo(5, 6.6, 1.15, kolor_skory)
 
-# Biała broda (dynamiczna wysokość i pozycja y zależne od długości)
-ax.add_patch(Ellipse((5, 6.6 - (dlugosc_brody / 2)), 2.0, dlugosc_brody, color=bialy))
+# --- NOWA, ŁADNIEJSZA I BARDZIEJ PUSZYSTA BRODA ---
+# Główny, puszysty kształt brody schodzący w szpic
+broda_y_dol = 6.6 - dlugosc_brody
+punkty_brody = [
+    (3.9, 6.4), (4.2, 6.5), (4.5, 6.5), (5.0, broda_y_dol), 
+    (5.5, 6.5), (5.8, 6.5), (6.1, 6.4), (5.0, broda_y_dol - 0.2)
+]
+ax.add_patch(Polygon(punkty_brody, color=bialy))
+
+# Dodatkowe, okrągłe obłoczki na krawędzi brody, by nadać jej puszystości
+rysuj_kolo(4.1, 6.2, 0.35, bialy)
+rysuj_kolo(5.9, 6.2, 0.35, bialy)
+rysuj_kolo(4.5, 5.8, 0.4, bialy)
+rysuj_kolo(5.5, 5.8, 0.4, bialy)
+rysuj_kolo(5.0, 6.6 - (dlugosc_brody * 0.8), 0.45, bialy)
 
 # Oczy
 rysuj_kolo(4.6, 6.8, 0.10, czarny)
