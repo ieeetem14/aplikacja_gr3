@@ -3,6 +3,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, Rectangle, Polygon, Ellipse
 import random
 
+
 st.set_page_config(page_title="Świąteczna Kartka", page_icon="🎄", layout="centered")
 
 st.title("Interaktywna Kartka Świąteczna z Mikołajem")
